@@ -1,0 +1,127 @@
+/* Importando uma fonte para o projeto */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+    --roxo-claro: #8B3DD9;
+    --roxo-medio: #3A37A6;
+    --roxo-escuro: #141759;
+    --azul-escuro: #163E73;
+    --ciano: #4BF2F2;
+    --text-color: #333;
+    --light-text-color: #fff;
+    --border-color: #ddd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Estilos da barra lateral */
+.sidebar {
+    width: 250px;
+    background-color: var(--roxo-escuro);
+    color: var(--light-text-color);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--ciano); /* Usando a nova cor para destacar o título */
+}
+
+.sidebar nav ul {
+    list-style: none;
+}
+
+.sidebar nav a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--light-text-color);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: var(--roxo-medio); /* Cor mais escura ao passar o mouse */
+}
+
+/* Estilos do conteúdo principal */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--azul-escuro);
+    color: var(--light-text-color); /* Ajuste para melhor contraste */
+}
+
+.header {
+    background-color: var(--roxo-medio);
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--light-text-color);
+}
+
+.header h1 {
+    font-size: 1.5rem;
+}
+
+#content-area {
+    padding: 20px;
+}
+
+.card {
+    background-color: var(--roxo-claro);
+    color: var(--light-text-color);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.card h3 {
+    color: var(--ciano); /* Usando a nova cor para títulos de cards */
+    margin-bottom: 10px;
+}
+
+/* Estilos de responsividade */
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px;
+    }
+
+    .sidebar h2 {
+        display: none;
+    }
+
+    .sidebar nav ul {
+        display: flex;
+        width: 100%;
+        justify-content: space-around;
+    }
+}
